@@ -1,0 +1,73 @@
+{
+ "about": "What the Estate collector reads. Organisations from conductor.b's brief (2026-12-04__estate-dashboard.md); account feeds from b.maestro's list in the same brief. All public files.",
+ "self": "SovereignWebsite/AgileCell__Observability__Estate",
+ "orgs": [
+  "SovereignWebsite",
+  "PrompTugal",
+  "SGit-AI",
+  "AgentiCCells"
+ ],
+ "api_budget": 700,
+ "runs_per_repo": 50,
+ "refresh_files_hours": 6,
+ "now_md_stale_days": 3,
+ "account_silent_hours": 24,
+ "accounts": [
+  {
+   "account": "account-b",
+   "maestro": "b.maestro",
+   "stop_runbook": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/rules/stop-account-b.md",
+   "feeds": {
+    "agent": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-b/agent.json",
+    "status": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-b/status.json",
+    "sessions": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-b/sessions.json",
+    "report": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-b/report.json",
+    "stop": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-b/rules/stop-account-b.md"
+   }
+  },
+  {
+   "account": "account-a",
+   "maestro": "a.maestro",
+   "feeds": {
+    "agent": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-a/agent.json",
+    "now": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-a/now.md"
+   }
+  },
+  {
+   "account": "account-c",
+   "maestro": "c.maestro",
+   "feeds": {
+    "now": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-c/now.md"
+   }
+  },
+  {
+   "account": "account-d",
+   "maestro": "d.maestro",
+   "feeds": {
+    "now": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__News__Website__WebSumit-Edition/dev/board/team/maestros/now-d.jsonl",
+    "rows": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__News__Website__WebSumit-Edition/dev/board/team/maestros/from-d.md"
+   }
+  },
+  {
+   "account": "account-f",
+   "maestro": "f.maestro",
+   "feeds": {
+    "agent": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/account-f/agent.json",
+    "sessions": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro__Claude__6/dev/site/factory/dinis-cruz/account-f/sessions.json",
+    "waves": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro__Claude__6/dev/site/factory/dinis-cruz/account-f/waves.json",
+    "briefing": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro__Claude__6/dev/site/factory/dinis-cruz/account-f/briefing.json"
+   }
+  },
+  {
+   "account": "cl-8",
+   "maestro": "cl-8.maestro",
+   "feeds": {
+    "agent": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/cl-8/agent.json",
+    "status": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/cl-8/status.json",
+    "sessions": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/cl-8/sessions.json",
+    "report": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/cl-8/report.json",
+    "checks": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Maestro/dev/site/factory/dinis-cruz/cl-8/account-check.txt"
+   }
+  }
+ ]
+}

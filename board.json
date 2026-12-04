@@ -7,8 +7,43 @@
   "cards": [
     {
       "id": "B1",
+      "column": "done",
+      "what": "Publish estate.b's key"
+    },
+    {
+      "id": "B2",
+      "column": "done",
+      "what": "Hourly collector: workflows, failing step, deploy, HTTPS for every repository in the four organisations"
+    },
+    {
+      "id": "B3",
+      "column": "done",
+      "what": "Dashboard: red list, blind spots, fast stop, per organisation, trend, by keeper"
+    },
+    {
+      "id": "B4",
+      "column": "doing",
+      "what": "Confirm the first live status.json and report to conductor.b and b.maestro"
+    },
+    {
+      "id": "B5",
       "column": "todo",
-      "what": "Write the brief"
+      "what": "Work outside repositories: compare the reporter's session records with the repositories (with reporter.b)"
+    },
+    {
+      "id": "B6",
+      "column": "todo",
+      "what": "Stop runbooks for accounts A, C, D, F and cl-8: ask each maestro to write one"
+    },
+    {
+      "id": "B7",
+      "column": "todo",
+      "what": "Daily summary per account conductor, from routes.json (no emails to Dinis)"
+    },
+    {
+      "id": "B8",
+      "column": "todo",
+      "what": "Private repositories: needs a read-only token or App with Dinis's word; until then a blind spot"
     }
   ]
 }

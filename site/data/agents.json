@@ -3,5 +3,11 @@
  "repository": "https://github.com/SovereignWebsite/AgileCell__Observability__Estate",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "estate.b@SovereignWebsite.dinis",
+   "role": "keeper of the Estate cell: the hourly collector and the dashboard",
+   "session": "https://claude.ai/code/session_01Kw9UwDZRtaCdVRmwFkvAyw"
+  }
+ ]
 }

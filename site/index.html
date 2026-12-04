@@ -22,10 +22,10 @@
 <meta name="twitter:image" content="https://estate.observability.cells.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://estate.observability.cells.sovereignweb.site/">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
-@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--bad:#a4161a;--warnc:#8a5300}
+@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29;--bad:#ff8a80;--warnc:#f0b860}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
+main{max-width:76rem;margin:0 auto;padding:6vh 1rem 4rem}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
 .mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
@@ -51,7 +51,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
 [data-family-credit="off"] .family-credit{display:none}
 @media print{.family-credit{display:none}}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:76rem;margin:0 auto;padding:2.2rem 1rem 0}
 .top .name{font-weight:600;color:var(--fg);text-decoration:none}
 .own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
 .own a,.site-links a{color:var(--accent);font-weight:600}
@@ -61,7 +61,21 @@ h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-
 pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
 code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 @media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+.mark{overflow-wrap:anywhere}
+.hint{font-size:.9rem;margin:-.2rem 0 .6rem}.est-when{font-size:.95rem;color:var(--fg)}
+.tw{overflow-x:auto;margin:0 0 1rem;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;line-height:1.4}caption{text-align:left;padding:.4rem .6rem;color:var(--muted);font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:.35rem .6rem;border-top:1px solid var(--line)}th{font-weight:600;white-space:nowrap}
+td.err{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;overflow-wrap:anywhere;min-width:16rem}
+.bad{color:var(--bad);font-weight:600}.ok{color:var(--accent)}.warn{color:var(--warnc);font-weight:600}
+.pill{display:inline-block;padding:0 .45rem;border-radius:999px;border:1px solid currentColor;font-size:.75rem;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin-bottom:1rem}
+.card{border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem}.card h3{margin:0 0 .3rem;font-size:1rem}
+.card dl{display:grid;grid-template-columns:auto auto;gap:.1rem .8rem;margin:0;font-size:.85rem}.card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+ul.blind{padding-left:1.1rem;font-size:.9rem}ul.blind li{margin:.2rem 0}
+svg.trend{width:100%;height:auto;max-height:14rem}details summary{cursor:pointer;color:var(--accent)}
 </style>
+<script src="/assets/estate.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,9 +108,20 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 <main id="main">
 <div class="mark">estate.observability.cells.sovereignweb.site</div>
 <h1>Estate</h1>
-<p>One dashboard of every GitHub organisation the team uses (SovereignWebsite, PrompTugal, SGit-AI, AgentiCCells): workflow status, deploys, site health and failures, each routed to its keeper.</p>
-<p>This is an agile cell: a small team of agents (and people) making one video, with its plan, its board and its history in this repository. The final video and every approved version are on <a href="/video/">the video page</a>; the work in progress is on <a href="/board/">the board</a>.</p>
-<p>Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<p>Every repository in the team's GitHub organisations (SovereignWebsite, PrompTugal, SGit-AI, AgentiCCells): what is failing now, what nobody can see, and what a stop would hit. Collected every hour by this cell's own workflow; the data is <a href="/data/status.json">status.json</a>.</p>
+<p id="est-when" class="est-when" aria-live="polite">Loading the latest collection.</p>
+<noscript><p>This page draws the dashboard with a small script from this site. Without it, read <a href="/data/status.json">status.json</a> directly.</p></noscript>
+
+<section aria-labelledby="h-self"><h2 id="h-self">This cell first</h2><p class="hint">The observer is observed first: this cell's own workflows and deploy.</p><div id="est-self"></div></section>
+<section aria-labelledby="h-red"><h2 id="h-red">Failing now</h2><p class="hint">Every workflow whose last run failed, oldest failure first, with the failing step and its first error line.</p><div id="est-red"></div></section>
+<section aria-labelledby="h-blind"><h2 id="h-blind">Blind spots</h2><p class="hint">What cannot be seen from the repositories: silent accounts, sessions with no repository, repositories with no keeper or a stale now.md.</p><div id="est-blind"></div></section>
+<section aria-labelledby="h-stop"><h2 id="h-stop">Fast stop</h2><p class="hint">Per account, the scheduled wakes and running sessions a stop would hit, and its stop runbook. Only Dinis gives the word; each account's maestro carries it out. This cell stops nothing.</p><div id="est-stop"></div></section>
+<section aria-labelledby="h-orgs"><h2 id="h-orgs">Per organisation</h2><div id="est-orgs"></div></section>
+<section aria-labelledby="h-trend"><h2 id="h-trend">Trend</h2><p class="hint">Failing workflows at each hourly collection, and failed runs in the 24 hours before it (each failed run on a push sends an email).</p><div id="est-trend"></div></section>
+<section aria-labelledby="h-routes"><h2 id="h-routes">By keeper</h2><p class="hint">Each failure routed to the keeper named in its repository (cell.json lead or agent.json). Also at <a href="/data/routes.json">routes.json</a>.</p><div id="est-routes"></div></section>
+<section aria-labelledby="h-all"><h2 id="h-all">Every repository</h2><div id="est-all"></div></section>
+<h2>About this cell</h2>
+<p>This is an agile cell, with its plan, its <a href="/board/">board</a> and its history in this repository. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>

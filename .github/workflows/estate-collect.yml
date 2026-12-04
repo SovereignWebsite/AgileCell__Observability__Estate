@@ -1,0 +1,101 @@
+name: Estate collect
+# Every hour: read every repository in the team's GitHub organisations (collector/collect.mjs) and publish the result
+# at /data/status.json on this cell's site. Written by estate.b@SovereignWebsite.dinis, 4 Dec 2026, from conductor.b's
+# brief board/conductor.b/briefs/2026-12-04__estate-dashboard.md in SovereignWebsite__IaC.
+#
+# Why it does not commit the data: pages.yml checks every commit since the last deploy for an agent's signature, and a
+# commit made by this workflow's token carries none, so the next agent push would be refused. Instead this workflow
+# builds the LAST DEPLOYED commit (the head of the newest successful push-started Pages run, which passed the signer
+# check) with the fresh data added, and deploys that. Nothing unsigned is ever deployed. The data between runs (history,
+# cached failing steps) lives in the Actions cache. After every Pages deploy from a push, it runs again in "redeploy"
+# mode: no collection, only the last data put back on the site, so a push never leaves the dashboard empty.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Pages]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: estate-collect
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: The last deployed commit (it passed the signer check)
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          sha=$(gh api "repos/$REPO/actions/workflows/pages.yml/runs?branch=dev&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "No successful Pages run from a push yet: nothing to deploy." >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Deploying the data on commit ${sha:0:12}, the last one Pages deployed after its signer check." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore the collector's state
+        uses: actions/cache/restore@v4
+        with:
+          path: .estate-state
+          key: estate-state-${{ github.run_id }}
+          restore-keys: estate-state-
+      - name: Collect (hourly) or put the last data back (after a push deploy)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'workflow_run' && 'redeploy' || 'collect' }}
+        run: |
+          mkdir -p site/data
+          if [ "$MODE" = collect ] || [ ! -f .estate-state/out/status.json ]; then
+            node collector/collect.mjs .estate-state/out .estate-state
+          else
+            echo "Redeploy after a push: the data from the last collection is put back." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cp .estate-state/out/*.json site/data/
+      - name: Save the collector's state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .estate-state
+          key: estate-state-${{ github.run_id }}
+      - name: Build, with the version that commit was released as
+        env:
+          SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          v=$(git tag --points-at "$SHA" --list 'v*' | sort -V | tail -1)
+          [ -n "$v" ] || v=$(git describe --tags --abbrev=0 "$SHA" 2>/dev/null || echo v0.0.0)
+          GITHUB_SHA="$SHA" SITE_VERSION="$v" node .github/ci/build.mjs
+      - name: Link previews, quality and leak scan
+        run: |
+          node .github/ci/share-check.mjs _site
+          node .github/ci/quality.mjs _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

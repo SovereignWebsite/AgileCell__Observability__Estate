@@ -2,7 +2,42 @@
   "backlog": [
     {
       "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
+      "what": "Publish estate.b's key",
+      "status": "done"
+    },
+    {
+      "id": "B2",
+      "what": "Hourly collector: workflows, failing step, deploy, HTTPS for every repository in the four organisations",
+      "status": "done"
+    },
+    {
+      "id": "B3",
+      "what": "Dashboard: red list, blind spots, fast stop, per organisation, trend, by keeper",
+      "status": "done"
+    },
+    {
+      "id": "B4",
+      "what": "Confirm the first live status.json and report to conductor.b and b.maestro",
+      "status": "doing"
+    },
+    {
+      "id": "B5",
+      "what": "Work outside repositories: compare the reporter's session records with the repositories (with reporter.b)",
+      "status": "todo"
+    },
+    {
+      "id": "B6",
+      "what": "Stop runbooks for accounts A, C, D, F and cl-8: ask each maestro to write one",
+      "status": "todo"
+    },
+    {
+      "id": "B7",
+      "what": "Daily summary per account conductor, from routes.json (no emails to Dinis)",
+      "status": "todo"
+    },
+    {
+      "id": "B8",
+      "what": "Private repositories: needs a read-only token or App with Dinis's word; until then a blind spot",
       "status": "todo"
     }
   ]

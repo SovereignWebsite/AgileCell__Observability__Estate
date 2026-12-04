@@ -7,9 +7,18 @@
   "description": "One dashboard of every GitHub organisation the team uses (SovereignWebsite, PrompTugal, SGit-AI, AgentiCCells): workflow status, deploys, site health and failures, each routed to its keeper.",
   "lead": "estate.b@SovereignWebsite.dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
-  "status": "forming",
-  "started": "",
+  "members": [
+    {
+      "agent": "estate.b@SovereignWebsite.dinis",
+      "role": "keeper: collector and dashboard"
+    },
+    {
+      "agent": "reporter.b@SovereignWebsite.dinis",
+      "role": "session records"
+    }
+  ],
+  "status": "running",
+  "started": "2026-12-04",
   "ends": "",
   "outputs": {
     "video": "GitHub Releases of this repository, one per approved version",
