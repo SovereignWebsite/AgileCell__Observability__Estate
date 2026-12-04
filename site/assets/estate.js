@@ -121,6 +121,18 @@
     $('est-all').appendChild(el('details', null, [el('summary', { text: 'All ' + rows.length + ' repositories read' }), table('Every repository read, most recently pushed first', ['Repository', 'Workflows', 'Last deploy', 'Address', 'HTTPS', 'Keeper', 'Last push'], rows)]));
   }
 
+  function drawOpen(o) {
+    var box = $('est-open'); var items = (o && Array.isArray(o.open)) ? o.open.slice() : null;
+    if (!items) { box.appendChild(el('p', { text: 'No session records yet.' })); return; }
+    items.sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
+    var byNeeds = {}; items.forEach(function (i) { var k = i.needs || 'none'; byNeeds[k] = (byNeeds[k] || 0) + 1; });
+    var noRepo = items.filter(function (i) { return !(i.refs && i.refs.repo); }).length;
+    box.appendChild(el('p', null, [items.length + ' open (account ' + (o.account || '?') + ', recorded ', timeEl(o.generated), '): ' + Object.keys(byNeeds).sort(function (a, b) { return byNeeds[b] - byNeeds[a]; }).map(function (k) { return byNeeds[k] + ' need ' + k.replace(/^agent:/, ''); }).join(', ') + '. ', el('span', { cls: noRepo ? 'warn' : 'ok', text: noRepo + ' name no repository.' })]));
+    var rows = items.map(function (i) { var repo = i.refs && i.refs.repo; return [timeEl(i.ts), i.kind || '', i.agent || '', td(i.summary || '', 'err'), repo ? link(repo, 'https://github.com/' + repo) : el('span', { cls: 'warn', text: 'none' }), (i.needs || '').replace(/^agent:/, '')]; });
+    box.appendChild(el('details', null, [el('summary', { text: 'All ' + items.length + ' open items' }), table('Open questions and blockers, oldest first', ['Since', 'Kind', 'Agent', 'What', 'Repository', 'Needs'], rows)]));
+  }
+  get('/reports/open.json').then(drawOpen, function () { drawOpen(null); });
+
   function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' answers ' + r.status); return r.json(); }); }
   get('/data/status.json').then(function (d) {
     if (d.placeholder) throw new Error('placeholder');
