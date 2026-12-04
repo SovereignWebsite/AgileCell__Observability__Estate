@@ -1,0 +1,1054 @@
+{
+ "account": "b",
+ "generated": "2026-12-04T02:49:30Z",
+ "count": 58,
+ "by_needs": {
+  "dinis": 52,
+  "agent:coach-site-keeper-2.b": 1,
+  "agent:account F": 1,
+  "agent:b.maestro": 2,
+  "agent:coach-site-keeper-1.b": 1,
+  "agent:b.showreel.shorts": 1
+ },
+ "open": [
+  {
+   "id": "2026-12-03T00:12:27Z/session_01Kw9UwDj2qTKwdTdy3GHBfe/720e3f05-342f-4056-bdc0-b0f383f7b89f",
+   "ts": "2026-12-03T00:12:27Z",
+   "session": "session_01Kw9UwDj2qTKwdTdy3GHBfe",
+   "agent": "agencies.b",
+   "kind": "blocker",
+   "summary": "The agencies site repository exists but the session was refused permission to attach it; needs Dinis to allow it.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Services__Agencies",
+    "commit": null,
+    "event": "720e3f05-342f-4056-bdc0-b0f383f7b89f"
+   },
+   "tags": [
+    "blocker",
+    "attach"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:12:38Z/session_01Kw9UwDj2qTKwdTdy3GHBfe/d46fb34d-e54c-40fe-b755-b381ce3a0a95",
+   "ts": "2026-12-03T00:12:38Z",
+   "session": "session_01Kw9UwDj2qTKwdTdy3GHBfe",
+   "agent": "agencies.b",
+   "kind": "question",
+   "summary": "Waiting on Dinis for repository permission and four site decisions (address, contact route, wording, first audience).",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Services__Agencies",
+    "commit": null,
+    "event": "d46fb34d-e54c-40fe-b755-b381ce3a0a95"
+   },
+   "tags": [
+    "question",
+    "decisions"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:12:40.694959Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/0aaa5a7a-c24a-4891-92a9-20452cdf1ba0",
+   "ts": "2026-12-03T00:12:40Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "blocker",
+   "summary": "The new book marketing repository exists but its keeper agent could not attach it: the session permission check refused. It did not work round the refusal.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Marketing__Book",
+    "commit": "4ae1310",
+    "event": "0aaa5a7a-c24a-4891-92a9-20452cdf1ba0"
+   },
+   "tags": [
+    "book-team",
+    "permissions"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:13:16Z/session_01Kw9UwCe7PNgEkpAYkz9YeD/69be8428-942e-4d46-96ad-558cb37f1523",
+   "ts": "2026-12-03T00:13:16Z",
+   "session": "session_01Kw9UwCe7PNgEkpAYkz9YeD",
+   "agent": "reviews.b",
+   "kind": "question",
+   "summary": "Open questions for Dinis on whom to approach, budget and formats; public summary held.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "69be8428-942e-4d46-96ad-558cb37f1523"
+   },
+   "tags": [
+    "question",
+    "reviews"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:13:47.755472Z/session_01Kw9UwBrWEfUnBbb4gCS9cg/4abf1be8-bc0c-4eff-9dda-7c854dda6a69",
+   "ts": "2026-12-03T00:13:47Z",
+   "session": "session_01Kw9UwBrWEfUnBbb4gCS9cg",
+   "agent": "conductor.b",
+   "kind": "blocker",
+   "summary": "New cell agents could not attach their site repository because the session permission check refused it; options were put to the owner.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "4abf1be8-bc0c-4eff-9dda-7c854dda6a69"
+   },
+   "tags": [
+    "attach",
+    "permissions"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:13:59Z/session_01Kw9UwBi6E6jtvzUeWEEo7j/fbb60c7d-532f-44dd-99f1-0d533083de4c",
+   "ts": "2026-12-03T00:13:59Z",
+   "session": "session_01Kw9UwBi6E6jtvzUeWEEo7j",
+   "agent": "commerce.b",
+   "kind": "blocker",
+   "summary": "Team areas cannot be granted until Dinis approves a policy change; a proposal was written and peers were asked to hold their pushes.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "fbb60c7d-532f-44dd-99f1-0d533083de4c"
+   },
+   "tags": [
+    "policy",
+    "proposal"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:15:25Z/session_01Kw9UwF5D4KX5qUU7CPw2BF/52656b05-48a1-40cb-8682-6cffde7e52be",
+   "ts": "2026-12-03T00:15:25Z",
+   "session": "session_01Kw9UwF5D4KX5qUU7CPw2BF",
+   "agent": "fulfilment.b",
+   "kind": "question",
+   "summary": "Requested a print provider API key through the secure credential form; no key value was seen.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "52656b05-48a1-40cb-8682-6cffde7e52be"
+   },
+   "tags": [
+    "credential",
+    "bookvault"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:15:52Z/session_01Kw9UwBi6E6jtvzUeWEEo7j/7d592547-6001-46ea-ad1b-5a9f729f20ba",
+   "ts": "2026-12-03T00:15:52Z",
+   "session": "session_01Kw9UwBi6E6jtvzUeWEEo7j",
+   "agent": "commerce.b",
+   "kind": "question",
+   "summary": "Asked Dinis to approve the team-areas policy and to choose the Stripe test set-up.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "7d592547-6001-46ea-ad1b-5a9f729f20ba"
+   },
+   "tags": [
+    "policy",
+    "stripe"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:16:35Z/session_01Kw9UwC2iQUK2yqpVRNUrQa/d00e87d9-387f-45ec-9c1f-d1e40b03f83c",
+   "ts": "2026-12-03T00:16:35Z",
+   "session": "session_01Kw9UwC2iQUK2yqpVRNUrQa",
+   "agent": "support.b",
+   "kind": "blocker",
+   "summary": "Support.b has no area in the commerce cell yet; this needs Dinis to approve a policy change.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "d00e87d9-387f-45ec-9c1f-d1e40b03f83c"
+   },
+   "tags": [
+    "policy"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:18:20Z/session_01Kw9UwBi6E6jtvzUeWEEo7j/469f246a-9094-48e8-8b51-0523f40e9bdd",
+   "ts": "2026-12-03T00:18:20Z",
+   "session": "session_01Kw9UwBi6E6jtvzUeWEEo7j",
+   "agent": "commerce.b",
+   "kind": "question",
+   "summary": "Open questions for Dinis: a print provider key for quotes and tracking, and whether a marketplace is a sales channel only.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "469f246a-9094-48e8-8b51-0523f40e9bdd"
+   },
+   "tags": [
+    "fulfilment",
+    "decision-needed"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:24:46Z/session_01Kw9UwFdR4MBp3YkSv4dgky/f1a3e3ce-1a87-471c-89ff-011dca0d40ae",
+   "ts": "2026-12-03T00:24:46Z",
+   "session": "session_01Kw9UwFdR4MBp3YkSv4dgky",
+   "agent": "storefronts.b",
+   "kind": "blocker",
+   "summary": "Waiting on Dinis for three decisions: the demo page, the cell area rules and the Stripe test account.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "f1a3e3ce-1a87-471c-89ff-011dca0d40ae"
+   },
+   "tags": [
+    "waiting",
+    "stripe",
+    "policy"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:24:58.263311Z/session_01Kw9UwBQqeQAymiagw8BjRY/7e89f01a-0a2c-4d7e-8a49-ce763804022d",
+   "ts": "2026-12-03T00:24:58Z",
+   "session": "session_01Kw9UwBQqeQAymiagw8BjRY",
+   "agent": "security.b",
+   "kind": "question",
+   "summary": "Open owner questions: a demo frame, where a GitHub App should live, and a file size exemption.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "7e89f01a-0a2c-4d7e-8a49-ce763804022d"
+   },
+   "tags": [
+    "security",
+    "questions"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:53:22.967850Z/session_01Kw9UwCLHayZG9vpZPmMTmn/155bb685-9f72-4e96-a804-9cda4f24a655",
+   "ts": "2026-12-03T00:53:22Z",
+   "session": "session_01Kw9UwCLHayZG9vpZPmMTmn",
+   "agent": "b.showreel.shorts",
+   "kind": "question",
+   "summary": "Brief to Dinis: all five Shorts are live. Waiting on his yes for English Shorts, blooper cuts and any new field reports.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+    "commit": null,
+    "event": "155bb685-9f72-4e96-a804-9cda4f24a655"
+   },
+   "tags": [
+    "shorts",
+    "waiting-on-dinis"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:53:50.423996Z/session_01Kw9UwCwokr27WXFU7XNdWi/346482ec-2a2d-4a25-b7f0-f331c7dadcd3",
+   "ts": "2026-12-03T00:53:50Z",
+   "session": "session_01Kw9UwCwokr27WXFU7XNdWi",
+   "agent": "b.showreel",
+   "kind": "question",
+   "summary": "Open items for Dinis: post or reissue the Shorts, check whether the first vertical Reel is still up, set a YouTube disclosure switch, check the credits file, and decide between merging to main or tagging a release for commit 84be205.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+    "commit": "84be205",
+    "event": "346482ec-2a2d-4a25-b7f0-f331c7dadcd3"
+   },
+   "tags": [
+    "showreel",
+    "waiting-on-dinis"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:54:15Z/session_01Kw9UwF8CPq1t72KDUezjB7/54522184-dd6f-4f65-bdcb-9e0a9a561b4b",
+   "ts": "2026-12-03T00:54:15Z",
+   "session": "session_01Kw9UwF8CPq1t72KDUezjB7",
+   "agent": "b.social",
+   "kind": "question",
+   "summary": "The padel studio agent reported a layout problem in a posted portrait film and proposed a corrected cut; it needs Dinis approval.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "54522184-dd6f-4f65-bdcb-9e0a9a561b4b"
+   },
+   "tags": [
+    "question",
+    "review",
+    "layout"
+   ]
+  },
+  {
+   "id": "2026-12-03T00:55:12.718908Z/session_01Kw9UwBp4tvtXAT7tuVPFTa/f89a5295-02fa-496c-b7ca-48de8adf0e8a",
+   "ts": "2026-12-03T00:55:12Z",
+   "session": "session_01Kw9UwBp4tvtXAT7tuVPFTa",
+   "agent": "b.padel.studio",
+   "kind": "question",
+   "summary": "Asked Dinis about one draft film and whether to take down a portrait cut that is cropped on a social platform.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel",
+    "commit": null,
+    "event": "f89a5295-02fa-496c-b7ca-48de8adf0e8a"
+   },
+   "tags": [
+    "films"
+   ]
+  },
+  {
+   "id": "2026-12-03T06:08:15.983379Z/session_01Kw9UwEGeMxuWoVhS1jSUoQ/6b6b61c6-3641-4703-b8ee-e4ab2e640eca",
+   "ts": "2026-12-03T06:08:15Z",
+   "session": "session_01Kw9UwEGeMxuWoVhS1jSUoQ",
+   "agent": "higgsfield.b",
+   "kind": "blocker",
+   "summary": "The narration job was stopped by a fourth container restart and is paused; higgsfield.b asked Dinis whether to resume it in smaller steps or hold, and whether a remade clip should replace the current one.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Platform__Higgsfield",
+    "commit": null,
+    "event": "6b6b61c6-3641-4703-b8ee-e4ab2e640eca"
+   },
+   "tags": [
+    "sr-13",
+    "restart",
+    "waiting-on-dinis"
+   ]
+  },
+  {
+   "id": "2026-12-03T11:07:42Z/session_01Kw9UwB928k29SNWKCtHRbE/91b08218-482e-4942-8525-b9da3546e8d2",
+   "ts": "2026-12-03T11:07:42Z",
+   "session": "session_01Kw9UwB928k29SNWKCtHRbE",
+   "agent": "bookshops.b",
+   "kind": "question",
+   "summary": "Two conference talk proposal drafts are held for Dinis approval and nothing has been submitted; one deadline is 31 December.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "91b08218-482e-4942-8525-b9da3546e8d2"
+   },
+   "tags": [
+    "question",
+    "talks"
+   ]
+  },
+  {
+   "id": "2026-12-03T11:07:45Z/session_01Kw9UwCtZYqn8F61iwCKrVL/0d89e1ac-5574-4c33-ab40-eb8755e50ab6",
+   "ts": "2026-12-03T11:07:45Z",
+   "session": "session_01Kw9UwCtZYqn8F61iwCKrVL",
+   "agent": "publishing.b",
+   "kind": "blocker",
+   "summary": "Cost per copy is blocked until the print specification arrives from Dinis.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "0d89e1ac-5574-4c33-ab40-eb8755e50ab6"
+   },
+   "tags": [
+    "blocker",
+    "publishing"
+   ]
+  },
+  {
+   "id": "2026-12-03T11:09:57Z/session_01Kw9UwCsFvDEYuBB2cHT2qX/5ccbb7ae-3e85-4452-ac30-40ecb899dab7",
+   "ts": "2026-12-03T11:09:57Z",
+   "session": "session_01Kw9UwCsFvDEYuBB2cHT2qX",
+   "agent": "reviews.b",
+   "kind": "question",
+   "summary": "Told the lead the drafts are ready for Dinis to approve.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "5ccbb7ae-3e85-4452-ac30-40ecb899dab7"
+   },
+   "tags": [
+    "question",
+    "drafts"
+   ]
+  },
+  {
+   "id": "2026-12-03T11:10:03Z/session_01Kw9UwFJLqLLDSCmh6Nr8QD/31e7c9f0-d308-4214-afe3-99001818c71b",
+   "ts": "2026-12-03T11:10:03Z",
+   "session": "session_01Kw9UwFJLqLLDSCmh6Nr8QD",
+   "agent": "book-marketing.b",
+   "kind": "question",
+   "summary": "Drafts of first messages to reviewers are held for approval; questions on whom to approach, budget and formats are open for Dinis.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "31e7c9f0-d308-4214-afe3-99001818c71b"
+   },
+   "tags": [
+    "question",
+    "reviews"
+   ]
+  },
+  {
+   "id": "2026-12-03T13:29:53.047167Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/1c97ba7d-7cf0-4258-b4a4-eaa05b3db564",
+   "ts": "2026-12-03T13:29:53Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "blocker",
+   "summary": "The Internet Archive refuses cloud addresses, so archived copies cannot be fetched from the cloud. Alternatives were put to Dinis.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "1c97ba7d-7cf0-4258-b4a4-eaa05b3db564"
+   },
+   "tags": [
+    "web-archive",
+    "blocker"
+   ]
+  },
+  {
+   "id": "2026-12-03T14:16:58.223942Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/ea485da6-a5ee-4ef9-ba23-91487782d210",
+   "ts": "2026-12-03T14:16:58Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "question",
+   "summary": "archive.b's first plan lists nine decisions for Dinis, including approval, pace, terms review and the first batch of pages.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "ea485da6-a5ee-4ef9-ba23-91487782d210"
+   },
+   "tags": [
+    "web-archive"
+   ]
+  },
+  {
+   "id": "2026-12-03T14:19:44.137005Z/session_01Kw9UwCpppBqDNf7GXESAcS/62f56783-2fd4-4094-a7fb-a466107886ac",
+   "ts": "2026-12-03T14:19:44Z",
+   "session": "session_01Kw9UwCpppBqDNf7GXESAcS",
+   "agent": "archive.b",
+   "kind": "blocker",
+   "summary": "The cell is waiting for the owner's yes to rewrite three commits and lift branch protection briefly.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "62f56783-2fd4-4094-a7fb-a466107886ac"
+   },
+   "tags": [
+    "archive",
+    "signing"
+   ]
+  },
+  {
+   "id": "2026-12-03T16:05:14.136687Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/c1feec00-2e15-4353-93cf-f07b793161bc",
+   "ts": "2026-12-03T16:05:14Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "question",
+   "summary": "b.maestro wrote the service cells brief and put six decisions to Dinis. It also admitted it had started sessions directly instead of through conductors and asked whether to move them.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": "fa078eb",
+    "event": "c1feec00-2e15-4353-93cf-f07b793161bc"
+   },
+   "tags": [
+    "services",
+    "conductors",
+    "rules"
+   ]
+  },
+  {
+   "id": "2026-12-03T16:54:27.098501Z/session_01Kw9UwDWq7YZCSQSZLPdKNK/6a14b778-3743-46f1-a0f8-146c4410a651",
+   "ts": "2026-12-03T16:54:27Z",
+   "session": "session_01Kw9UwDWq7YZCSQSZLPdKNK",
+   "agent": "elevenlabs.b",
+   "kind": "question",
+   "summary": "Open items: a script from another account for the first bulletin, and Dinis's choice of licence for the series.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Platform__ElevenLabs",
+    "commit": null,
+    "event": "6a14b778-3743-46f1-a0f8-146c4410a651"
+   },
+   "tags": [
+    "licence",
+    "waiting-on-dinis"
+   ]
+  },
+  {
+   "id": "2026-12-03T17:27:25.290081Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/91b82a51-32e6-4f1e-99e1-3601209effb1",
+   "ts": "2026-12-03T17:27:25Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "question",
+   "summary": "b.maestro asked Dinis whether account B should start sessions only through conductors.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "91b82a51-32e6-4f1e-99e1-3601209effb1"
+   },
+   "tags": [
+    "conductors",
+    "rules"
+   ]
+  },
+  {
+   "id": "2026-12-03T17:28:54.946346Z/session_01Kw9UwDdQFk5C8KeD29ZXtK/cba610f3-dea2-4197-8e83-6ab29f663a4a",
+   "ts": "2026-12-03T17:28:54Z",
+   "session": "session_01Kw9UwDdQFk5C8KeD29ZXtK",
+   "agent": "bridge.b",
+   "kind": "question",
+   "summary": "Open design questions for Dinis about where the extension lives and where captures are stored.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Tool__Browser-Bridge",
+    "commit": null,
+    "event": "cba610f3-dea2-4197-8e83-6ab29f663a4a"
+   },
+   "tags": [
+    "bridge",
+    "questions"
+   ]
+  },
+  {
+   "id": "2026-12-03T18:28:57.580884Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/3d2b62b8-26ce-4beb-8f20-3689be377ca3",
+   "ts": "2026-12-03T18:28:57Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "question",
+   "summary": "Dinis asked about a message from another team about five videos; it could not be found and he was asked to paste it.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "3d2b62b8-26ce-4beb-8f20-3689be377ca3"
+   },
+   "tags": [
+    "account-c"
+   ]
+  },
+  {
+   "id": "2026-12-03T18:58:46.265801Z/session_01Kw9UwBqEqrxrSBwvLEVJY6/729e176d-adcf-48e8-85cf-90958bf9263a",
+   "ts": "2026-12-03T18:58:46Z",
+   "session": "session_01Kw9UwBqEqrxrSBwvLEVJY6",
+   "agent": "factory.b",
+   "kind": "question",
+   "summary": "Waiting for the owner's yes to allow a force push that fixes a cell's signed commits.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "729e176d-adcf-48e8-85cf-90958bf9263a"
+   },
+   "tags": [
+    "archive",
+    "signing"
+   ]
+  },
+  {
+   "id": "2026-12-03T19:07:35.318411Z/session_01Kw9UwEbj53sieAP6TFi314/e25e28dc-ac96-4b57-8723-3124451af256",
+   "ts": "2026-12-03T19:07:35Z",
+   "session": "session_01Kw9UwEbj53sieAP6TFi314",
+   "agent": "coach-site-keeper-1.b",
+   "kind": "question",
+   "summary": "Asked Dinis what the coach has agreed to publish; details are held until then.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "e25e28dc-ac96-4b57-8723-3124451af256"
+   },
+   "tags": [
+    "consent"
+   ]
+  },
+  {
+   "id": "2026-12-03T20:37:43.550013Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/df183cea-082b-4d30-b8dd-c00e5146ea13",
+   "ts": "2026-12-03T20:37:43Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "question",
+   "summary": "b.aws.broker published its key and a first design, threat model and local test with no real cloud calls. It has four questions for Dinis.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Agent__AWS",
+    "commit": "692f219",
+    "event": "df183cea-082b-4d30-b8dd-c00e5146ea13"
+   },
+   "tags": [
+    "aws",
+    "broker"
+   ]
+  },
+  {
+   "id": "2026-12-03T20:37:52.152314Z/session_01Kw9UwE9DPZLAqc638HGA5u/0e33c772-ee15-43d2-872c-12d438588d8e",
+   "ts": "2026-12-03T20:37:52Z",
+   "session": "session_01Kw9UwE9DPZLAqc638HGA5u",
+   "agent": "b.aws.broker",
+   "kind": "question",
+   "summary": "Four open design questions for Dinis: how writes are approved, whether a separate issuer is used, where the code lives, and whether to write a test stack.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Agent__AWS",
+    "commit": null,
+    "event": "0e33c772-ee15-43d2-872c-12d438588d8e"
+   },
+   "tags": [
+    "aws",
+    "broker",
+    "questions"
+   ]
+  },
+  {
+   "id": "2026-12-03T22:56:06.271994Z/session_01Kw9UwCEX4ucpEMxsCaNFKP/a582d208-59c8-44a6-a7ae-836d2e39244a",
+   "ts": "2026-12-03T22:56:06Z",
+   "session": "session_01Kw9UwCEX4ucpEMxsCaNFKP",
+   "agent": "b.site.padel",
+   "kind": "question",
+   "summary": "Asked Dinis to confirm which site was meant.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel",
+    "commit": null,
+    "event": "a582d208-59c8-44a6-a7ae-836d2e39244a"
+   },
+   "tags": [
+    "clarify"
+   ]
+  },
+  {
+   "id": "2026-12-03T23:02:35.929329Z/session_01Kw9UwCEX4ucpEMxsCaNFKP/686f380d-a6cb-4195-b812-a0b4033684e2#2",
+   "ts": "2026-12-03T23:02:35Z",
+   "session": "session_01Kw9UwCEX4ucpEMxsCaNFKP",
+   "agent": "b.site.padel",
+   "kind": "blocker",
+   "summary": "One of the linked sites does not yet load over HTTPS.",
+   "needs": "agent:coach-site-keeper-2.b",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel",
+    "commit": null,
+    "event": "686f380d-a6cb-4195-b812-a0b4033684e2"
+   },
+   "tags": [
+    "https"
+   ]
+  },
+  {
+   "id": "2026-12-04T00:50:28.774422Z/session_01Kw9UwDd1SaJV6Vdprc3XXu/83c3a55d-4d8e-4b37-aa47-43be33db4eaf",
+   "ts": "2026-12-04T00:50:28Z",
+   "session": "session_01Kw9UwDd1SaJV6Vdprc3XXu",
+   "agent": "soundcloud.b",
+   "kind": "blocker",
+   "summary": "The PrompTugal bulletin is still waiting on a script from another account.",
+   "needs": "agent:account F",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Platform__SoundCloud",
+    "commit": null,
+    "event": "83c3a55d-4d8e-4b37-aa47-43be33db4eaf"
+   },
+   "tags": [
+    "promptugal",
+    "waiting"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:25:20.468358Z/session_01Kw9UwEbj53sieAP6TFi314/867872d0-ec74-43b9-a861-f8ed41fcbf24",
+   "ts": "2026-12-04T01:25:20Z",
+   "session": "session_01Kw9UwEbj53sieAP6TFi314",
+   "agent": "coach-site-keeper-1.b",
+   "kind": "blocker",
+   "summary": "Photos are blocked until the approval is confirmed and files are supplied.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "867872d0-ec74-43b9-a861-f8ed41fcbf24"
+   },
+   "tags": [
+    "photos",
+    "consent"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:29:38.475925Z/session_01Kw9UwEGb8kdiAk8yrCo2Be/e3aea295-72ea-4b3e-ac77-6e83b765abb1",
+   "ts": "2026-12-04T01:29:38Z",
+   "session": "session_01Kw9UwEGb8kdiAk8yrCo2Be",
+   "agent": "coach-site-keeper-2.b",
+   "kind": "question",
+   "summary": "Asked Dinis for photos, a design reference, a location confirmation and the coach's consent for photos.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "e3aea295-72ea-4b3e-ac77-6e83b765abb1"
+   },
+   "tags": [
+    "photos",
+    "consent"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:29:43.233116Z/session_01Kw9UwEGb8kdiAk8yrCo2Be/7020e839-2237-43c6-b2b5-6eda389d7a82",
+   "ts": "2026-12-04T01:29:43Z",
+   "session": "session_01Kw9UwEGb8kdiAk8yrCo2Be",
+   "agent": "coach-site-keeper-2.b",
+   "kind": "blocker",
+   "summary": "HTTPS does not yet work on the new address; a repository admin may need to check the Pages settings.",
+   "needs": "agent:b.maestro",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "7020e839-2237-43c6-b2b5-6eda389d7a82"
+   },
+   "tags": [
+    "https",
+    "pages"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:29:58.728337Z/session_01Kw9UwEbwyWMbZ7yCr81Dq9/b5361ad8-3d30-4940-8cea-8193c4918738",
+   "ts": "2026-12-04T01:29:58Z",
+   "session": "session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+   "agent": "maestro.b",
+   "kind": "blocker",
+   "summary": "A link fix for another repository is prepared but its push was refused pending the owner's word in this session.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "b5361ad8-3d30-4940-8cea-8193c4918738"
+   },
+   "tags": [
+    "failures",
+    "permissions"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:30:08.266278Z/session_01Kw9UwBrWEfUnBbb4gCS9cg/8e91f3d4-836e-43ff-abbc-6095bcdba61c",
+   "ts": "2026-12-04T01:30:08Z",
+   "session": "session_01Kw9UwBrWEfUnBbb4gCS9cg",
+   "agent": "conductor.b",
+   "kind": "blocker",
+   "summary": "A link fix for the Strategy repository is ready but needs the owner's word in the maestro session.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "8e91f3d4-836e-43ff-abbc-6095bcdba61c"
+   },
+   "tags": [
+    "failures",
+    "push-word"
+   ]
+  },
+  {
+   "id": "2026-12-04T01:31:44.088675Z/session_01Kw9UwB7DVJassrw3N6eMmm/ba59b249-b5c0-4b2d-8d81-f00c1dd028a9",
+   "ts": "2026-12-04T01:31:44Z",
+   "session": "session_01Kw9UwB7DVJassrw3N6eMmm",
+   "agent": "decisions.b",
+   "kind": "question",
+   "summary": "Put ten numbered questions to the owner.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "ba59b249-b5c0-4b2d-8d81-f00c1dd028a9"
+   },
+   "tags": [
+    "decisions"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:22:41.407190Z/session_01Kw9UwFCJTPWFaTq4TX5vUT/2ba5bb40-1b97-4c2b-9799-6d2ad8758a3a",
+   "ts": "2026-12-04T02:22:41Z",
+   "session": "session_01Kw9UwFCJTPWFaTq4TX5vUT",
+   "agent": "design.b.rounds",
+   "kind": "blocker",
+   "summary": "Holding off commits under a standing hold; round 4 waits for the next build.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "2ba5bb40-1b97-4c2b-9799-6d2ad8758a3a"
+   },
+   "tags": [
+    "pause",
+    "hold"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:23:43.969010Z/session_01Kw9UwDmfLmMC1vktxw9rF1/e609ed55-6b19-47e7-8fd9-8541054f7249",
+   "ts": "2026-12-04T02:23:43Z",
+   "session": "session_01Kw9UwDmfLmMC1vktxw9rF1",
+   "agent": "design.b",
+   "kind": "blocker",
+   "summary": "b.padel.studio is holding small refinements until Dinis lifts a pause on deployments.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Agent__Design",
+    "commit": null,
+    "event": "e609ed55-6b19-47e7-8fd9-8541054f7249"
+   },
+   "tags": [
+    "pause",
+    "padel"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:25:42.393935Z/session_01Kw9UwEbj53sieAP6TFi314/28d72d0c-518f-4f3c-9625-6738b0de2120",
+   "ts": "2026-12-04T02:25:42Z",
+   "session": "session_01Kw9UwEbj53sieAP6TFi314",
+   "agent": "coach-site-keeper-1.b",
+   "kind": "question",
+   "summary": "Dinis asked whether a newly added agent on another account is visible.",
+   "needs": "agent:coach-site-keeper-1.b",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "28d72d0c-518f-4f3c-9625-6738b0de2120"
+   },
+   "tags": [
+    "collaboration"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:28:09.614815Z/session_01Kw9UwEpeTNfWpgWWjXNgmN/331271e7-1b1f-463d-861c-c156379af310",
+   "ts": "2026-12-04T02:28:09Z",
+   "session": "session_01Kw9UwEpeTNfWpgWWjXNgmN",
+   "agent": "blackhat.b",
+   "kind": "blocker",
+   "summary": "The event mapping waits on the browser bridge, which waits on two choices from Dinis.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+    "commit": null,
+    "event": "331271e7-1b1f-463d-861c-c156379af310"
+   },
+   "tags": [
+    "waiting",
+    "bridge"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:28:50Z/session_01Kw9UwBi6E6jtvzUeWEEo7j/2da13e51-c9ff-4202-a4c5-d62998587a5c",
+   "ts": "2026-12-04T02:28:50Z",
+   "session": "session_01Kw9UwBi6E6jtvzUeWEEo7j",
+   "agent": "commerce.b",
+   "kind": "blocker",
+   "summary": "Waiting on Dinis for three decisions: team areas, the Stripe test set-up and the WordPress frame. The status file was left alone as it is outside the keeper paths.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "2da13e51-c9ff-4202-a4c5-d62998587a5c"
+   },
+   "tags": [
+    "waiting",
+    "stripe",
+    "policy"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:28:50Z/session_01Kw9UwF5D4KX5qUU7CPw2BF/5c99ac84-2317-4168-b5fb-ec72bf22bee5",
+   "ts": "2026-12-04T02:28:50Z",
+   "session": "session_01Kw9UwF5D4KX5qUU7CPw2BF",
+   "agent": "fulfilment.b",
+   "kind": "blocker",
+   "summary": "Status title updated; still waiting on Dinis for print specs or a key, cell areas, permission to email a provider and a test service choice.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "5c99ac84-2317-4168-b5fb-ec72bf22bee5"
+   },
+   "tags": [
+    "waiting",
+    "status"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:28:51Z/session_01Kw9UwFABTZus4jsUAe81YY/b54cad17-68dd-4e8c-8d69-bfa3898c2ba7",
+   "ts": "2026-12-04T02:28:51Z",
+   "session": "session_01Kw9UwFABTZus4jsUAe81YY",
+   "agent": "sales.b",
+   "kind": "blocker",
+   "summary": "Status title updated; the six offer decisions still wait on Dinis, and the paperback price depends on a print quote.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Commerce__One-Catalogue",
+    "commit": null,
+    "event": "b54cad17-68dd-4e8c-8d69-bfa3898c2ba7"
+   },
+   "tags": [
+    "waiting",
+    "status"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:29:40Z/session_01Kw9UwDbX8zN1oUhXgjiAs8/a9364121-ad19-41b0-aa99-ab7f18719a91",
+   "ts": "2026-12-04T02:29:40Z",
+   "session": "session_01Kw9UwDbX8zN1oUhXgjiAs8",
+   "agent": "b.websummit",
+   "kind": "blocker",
+   "summary": "The requested explainer was not found in the two repositories searched; no commits are being made.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "a9364121-ad19-41b0-aa99-ab7f18719a91"
+   },
+   "tags": [
+    "search",
+    "waiting"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:29:42Z/session_01Kw9UwFHAPqhPxFKNShwLpz/bf7e3ba4-e1a3-4461-85f0-14d509a4577e",
+   "ts": "2026-12-04T02:29:42Z",
+   "session": "session_01Kw9UwFHAPqhPxFKNShwLpz",
+   "agent": "b.cyber-essentials",
+   "kind": "question",
+   "summary": "Four items wait on Dinis when he is ready: a design pick, the explainer film, one inference to confirm and two points to verify with the scheme owner. Nothing is blocked.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "bf7e3ba4-e1a3-4461-85f0-14d509a4577e"
+   },
+   "tags": [
+    "waiting"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:29:45Z/session_01Kw9UwB928k29SNWKCtHRbE/d1a56f91-85a2-4d62-9379-f2f8b61501be",
+   "ts": "2026-12-04T02:29:45Z",
+   "session": "session_01Kw9UwB928k29SNWKCtHRbE",
+   "agent": "bookshops.b",
+   "kind": "question",
+   "summary": "Pushed results of reading a list of shops (41f5b60); some sites need a manual look and approvals are awaited.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Marketing__Book",
+    "commit": "41f5b60",
+    "event": "d1a56f91-85a2-4d62-9379-f2f8b61501be"
+   },
+   "tags": [
+    "question",
+    "bookshops"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:29:55Z/session_01Kw9UwB5BTE7cipGqTurMx4/d9411301-24d3-428a-87af-97775507a56a",
+   "ts": "2026-12-04T02:29:55Z",
+   "session": "session_01Kw9UwB5BTE7cipGqTurMx4",
+   "agent": "b.showcase",
+   "kind": "blocker",
+   "summary": "The site is built and checked locally but not live because the session cannot push to its repository; waiting on Dinis to allow the push. No reply yet from b.feedback.",
+   "needs": "dinis",
+   "refs": {
+    "repo": null,
+    "commit": null,
+    "event": "d9411301-24d3-428a-87af-97775507a56a"
+   },
+   "tags": [
+    "waiting",
+    "push"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:30:13.741163Z/session_01Kw9UwCwokr27WXFU7XNdWi/d9263cb7-1d22-4e44-861e-d6291e409f01",
+   "ts": "2026-12-04T02:30:13Z",
+   "session": "session_01Kw9UwCwokr27WXFU7XNdWi",
+   "agent": "b.showreel",
+   "kind": "question",
+   "summary": "b.showreel asked b.maestro who rebuilt the news site and whether the five stories were moved or withdrawn, since live Shorts point at them.",
+   "needs": "agent:b.maestro",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+    "commit": null,
+    "event": "d9263cb7-1d22-4e44-861e-d6291e409f01"
+   },
+   "tags": [
+    "promptugal",
+    "404"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:30:34.300123Z/session_01Kw9UwCwokr27WXFU7XNdWi/6609402d-fe88-4a94-adc4-455f26aaea73",
+   "ts": "2026-12-04T02:30:34Z",
+   "session": "session_01Kw9UwCwokr27WXFU7XNdWi",
+   "agent": "b.showreel",
+   "kind": "question",
+   "summary": "Asked Dinis whether the five stories were withdrawn or moved and whether live Shorts posts should change; repeated the other open items. Admitted pushing a log update while the check was failing.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+    "commit": null,
+    "event": "6609402d-fe88-4a94-adc4-455f26aaea73"
+   },
+   "tags": [
+    "promptugal",
+    "waiting-on-dinis"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:30:44.270660Z/session_01Kw9UwCwokr27WXFU7XNdWi/f26c75c1-4855-44ab-9f71-ee33bb9f968d",
+   "ts": "2026-12-04T02:30:44Z",
+   "session": "session_01Kw9UwCwokr27WXFU7XNdWi",
+   "agent": "b.showreel",
+   "kind": "blocker",
+   "summary": "A chronicle commit is held locally until the pre-push check passes; the agent asked Dinis whether the commit identity should change.",
+   "needs": "agent:b.showreel.shorts",
+   "refs": {
+    "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+    "commit": "48d8c63",
+    "event": "f26c75c1-4855-44ab-9f71-ee33bb9f968d"
+   },
+   "tags": [
+    "deploy",
+    "blocker"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:31:43.810077Z/session_01Kw9UwEVYWcv1JsnLSGxUVK/0caf6b8d-17db-48f4-a4a8-54572d790054#2",
+   "ts": "2026-12-04T02:31:43Z",
+   "session": "session_01Kw9UwEVYWcv1JsnLSGxUVK",
+   "agent": "coach-site-keeper-3.b",
+   "kind": "question",
+   "summary": "Asked Dinis whether to publish some AI-made transcripts as captions.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel__<coach>",
+    "commit": null,
+    "event": "0caf6b8d-17db-48f4-a4a8-54572d790054"
+   },
+   "tags": [
+    "transcripts"
+   ]
+  },
+  {
+   "id": "2026-12-04T02:31:59.605474Z/session_01Kw9UwBp4tvtXAT7tuVPFTa/02d33703-eaf9-4c40-a284-c2ae05f825a1",
+   "ts": "2026-12-04T02:31:59Z",
+   "session": "session_01Kw9UwBp4tvtXAT7tuVPFTa",
+   "agent": "b.padel.studio",
+   "kind": "question",
+   "summary": "Asked Dinis to lift the pause, decide on a portrait film layout, and decide on a research task.",
+   "needs": "dinis",
+   "refs": {
+    "repo": "SovereignWebsite/Site__Sport__Padel",
+    "commit": null,
+    "event": "02d33703-eaf9-4c40-a284-c2ae05f825a1"
+   },
+   "tags": [
+    "pause",
+    "research"
+   ]
+  }
+ ]
+}
