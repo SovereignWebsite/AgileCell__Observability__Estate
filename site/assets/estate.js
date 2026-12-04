@@ -76,7 +76,7 @@
     var box = el('div', { cls: 'cards' });
     Object.keys(d.counts || {}).forEach(function (o) {
       var c = d.counts[o];
-      var pairs = [['Repositories', c.repositories], ['Archived', c.archived], ['Failing', c.failing, c.failing], ['Not deployed in 24 h', c.not_deployed_24h, c.not_deployed_24h], ['Address down', c.address_down, c.address_down], ['Certificate errors', c.certificate_errors, c.certificate_errors], ['No keeper', c.no_keeper], ['Failed runs, 24 h', c.failed_runs_24h, c.failed_runs_24h]];
+      var pairs = [['Repositories', c.repositories], ['Archived', c.archived], ['Failing', c.failing, c.failing], ['Pushed, not deployed', c.pushed_not_deployed, c.pushed_not_deployed], ['Address down', c.address_down, c.address_down], ['Certificate errors', c.certificate_errors, c.certificate_errors], ['No keeper', c.no_keeper], ['Failed runs, 24 h', c.failed_runs_24h, c.failed_runs_24h]];
       var dl = el('dl'); pairs.forEach(function (p) { dl.appendChild(el('dt', { text: p[0] })); dl.appendChild(el('dd', { cls: p[2] ? 'bad' : '', text: String(p[1]) })); });
       box.appendChild(el('div', { cls: 'card' }, [el('h3', { text: o }), dl]));
     });

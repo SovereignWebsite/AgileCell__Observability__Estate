@@ -263,7 +263,8 @@ for (const org of config.orgs) {
   orgs[org] = {
     repositories: rs.length, archived: rs.length - live.length,
     failing: live.filter((x) => (x.workflows || []).some(failing)).length,
-    not_deployed_24h: live.filter((x) => x.has_pages && (!x.deploy?.at || hoursSince(x.deploy.at) > 24)).length,
+    // Pushed more than an hour ago and not deployed since (a quiet repository with nothing new is not counted).
+    pushed_not_deployed: live.filter((x) => x.has_pages && hoursSince(x.pushed_at) > 1 && (!x.deploy?.at || new Date(x.pushed_at) - new Date(x.deploy.at) > 3600e3)).length,
     address_down: live.filter((x) => x.https && !x.https.ok).length,
     certificate_errors: live.filter((x) => x.https?.tls).length,
     no_keeper: live.filter((x) => !x.keeper).length,
@@ -320,6 +321,6 @@ writeFileSync(statePath, JSON.stringify(state) + '\n');
 writeFileSync(join(STATE_DIR, 'history.json'), JSON.stringify({ rows: history }) + '\n');
 console.log(`estate: ${rows.length} repositories, ${red.length} failing workflows, ${blind.length} blind spots, ${accounts.length} accounts; ${calls} API calls (${rate.remaining ?? '?'} left), ${Math.round((Date.now() - started) / 1000)} s`);
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const s = [`### Estate collection ${iso(now)}`, '', `${rows.length} repositories, ${red.length} failing workflows, ${blind.length} blind spots. ${calls} API calls.`, '', '| Organisation | Repositories | Failing | Not deployed 24 h | Address down |', '|---|---|---|---|---|', ...Object.entries(orgs).map(([k, v]) => `| ${k} | ${v.repositories} | ${v.failing} | ${v.not_deployed_24h} | ${v.address_down} |`), ''];
+  const s = [`### Estate collection ${iso(now)}`, '', `${rows.length} repositories, ${red.length} failing workflows, ${blind.length} blind spots. ${calls} API calls.`, '', '| Organisation | Repositories | Failing | Pushed, not deployed | Address down |', '|---|---|---|---|---|', ...Object.entries(orgs).map(([k, v]) => `| ${k} | ${v.repositories} | ${v.failing} | ${v.pushed_not_deployed} | ${v.address_down} |`), ''];
   writeFileSync(process.env.GITHUB_STEP_SUMMARY, s.join('\n') + '\n', { flag: 'a' });
 }

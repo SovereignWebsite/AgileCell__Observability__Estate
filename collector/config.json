@@ -7,7 +7,7 @@
   "SGit-AI",
   "AgentiCCells"
  ],
- "api_budget": 700,
+ "api_budget": 1500,
  "runs_per_repo": 50,
  "refresh_files_hours": 6,
  "now_md_stale_days": 3,
