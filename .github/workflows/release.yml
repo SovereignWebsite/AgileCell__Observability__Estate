@@ -1,0 +1,50 @@
+name: Release
+# A video version as a GitHub Release of this cell (Dinis, 29 Nov 2026, relayed by c.productions and conductor.c: "On
+# those larger files, can you do them as releases? ... you can do a release as a milestone, as a pre-release too").
+# Agents cannot create releases themselves, so they push a tag and a manifest; this workflow does the rest:
+#   1. the cell commits releases/<tag>.json (see releases/README.md) on dev, then pushes the tag <tag> on that commit:
+#      video-vN for an approved final (a full release), video-vN-pre or video-vN-preM for working files (a pre-release);
+#   2. this workflow reads the manifest at the tag, downloads each file from its source URL, checks its size and SHA-256
+#      (any mismatch stops the run and nothing is published), and creates the release with the files attached.
+# The release page is the asset's address: https://github.com/<owner>/<repo>/releases/tag/<tag>. Seeded by SovereignWebsite__IaC.
+on:
+  push:
+    tags: ['video-v*']
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # The tag names a file and goes into commands, so it must be exactly a release tag (video-vN, video-vN-pre,
+      # video-vN-preM) before anything else runs.
+      - name: Check the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: '[[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: sgit, for files that come from a vault
+        env:
+          TAG: ${{ github.ref_name }}
+        run: if grep -q '"read_key"' "releases/${TAG}.json"; then pip install -q sgit-ai==0.27.0; fi
+      - name: Fetch and check the files named in the manifest
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node .github/ci/release-fetch.mjs "releases/${TAG}.json" release-files
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          title=$(node -p 'require("./releases/" + process.env.TAG + ".json").title')
+          notes=$(node -p 'require("./releases/" + process.env.TAG + ".json").notes || ""')
+          pre=""; case "$TAG" in *-pre*) pre="--prerelease";; esac
+          gh release create "$TAG" release-files/* --title "$title" --notes "$notes" $pre --verify-tag
+          echo "Released $TAG ${pre:+(pre-release)}: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" | tee -a "$GITHUB_STEP_SUMMARY"

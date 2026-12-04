@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "todo",
+    "doing",
+    "done"
+  ],
+  "cards": [
+    {
+      "id": "B1",
+      "column": "todo",
+      "what": "Write the brief"
+    }
+  ]
+}
