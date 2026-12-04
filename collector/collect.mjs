@@ -114,7 +114,7 @@ function streaks(runs) {
 }
 async function failingStep(full, w) {
   const key = `${full}#${w.run_id}`;
-  if (state.failures[key]) return state.failures[key];
+  if (state.failures[key]?.v === 2) return state.failures[key];
   const jobs = await gh(`repos/${full}/actions/runs/${w.run_id}/jobs?filter=latest&per_page=50`);
   const job = jobs.body.jobs.find((j) => j.conclusion === 'failure') || jobs.body.jobs.find((j) => j.conclusion && j.conclusion !== 'success' && j.conclusion !== 'skipped');
   const info = { job: clean(job?.name, 80), step: clean(job?.steps?.find((s) => s.conclusion === 'failure')?.name, 120), error: null };
@@ -123,8 +123,12 @@ async function failingStep(full, w) {
     const list = (ann?.body || []).filter((a) => a.annotation_level === 'failure' || a.annotation_level === 'warning');
     const best = list.find((a) => a.annotation_level === 'failure' && !/^Process completed with exit code/.test(a.message)) || list.find((a) => a.annotation_level === 'failure') || list[0];
     info.error = clean(best?.message?.split('\n').find((l) => l.trim()), 240);
+    // Dead external links the link check names ("<url> answers 404"), from every failure annotation, at most 200.
+    const dead = new Set();
+    for (const a of list) for (const m of (a.message || '').matchAll(/(https?:\/\/[^\s"'<>)]+) answers (404|410)/g)) if (dead.size < 200) dead.add(m[1].replace(/[.,;:]+$/, ''));
+    if (dead.size) info.dead_links = [...dead];
   }
-  state.failures[key] = { ...info, seen: iso(now) };
+  state.failures[key] = { ...info, v: 2, seen: iso(now) };
   return info;
 }
 function newestDate(text) {
@@ -255,6 +259,47 @@ for (const a of config.accounts) {
 const failing = (w) => ['failure', 'timed_out', 'startup_failure'].includes(w.conclusion);
 const red = [];
 for (const x of rows) for (const w of x.workflows || []) if (failing(w)) red.push({ org: x.org, repo: x.name, full: x.full, workflow: w.name, failing_since: w.failing_since, since_is_lower_bound: !!w.since_is_lower_bound, failing_runs: w.failing_runs, last_run: w.at, url: w.url, job: w.job || null, step: w.step || null, error: w.error || null, keeper: x.keeper || null, self: x.full === SELF });
+// Broken by another repository: dead links that point at one of our own sites or repositories. Each is matched to
+// the repository that serves the address (or named in a github.com link); a name not among the organisations'
+// repositories is reported as renamed or deleted. The likely cause is that repository's last change before the
+// failure started: its commits up to then are linked. Dead-link sightings are kept in the state, so a link that
+// answered before and fails now is dated from the first hour it was seen dead.
+const byHost = new Map();
+for (const x of rows) for (const a of [x.address]) { try { if (a) byHost.set(new URL(a).host.toLowerCase(), x); } catch {} }
+const byName = new Map(rows.map((x) => [x.full.toLowerCase(), x]));
+const ourOrgs = new Set(config.orgs.map((o) => o.toLowerCase()));
+state.dead_seen = state.dead_seen || {};
+function targetOf(u) {
+  let url; try { url = new URL(u); } catch { return null; }
+  const host = url.host.toLowerCase(); const parts = url.pathname.split('/').filter(Boolean);
+  if (['github.com', 'raw.githubusercontent.com'].includes(host) && parts.length >= 2 && ourOrgs.has(parts[0].toLowerCase())) {
+    const full = `${parts[0]}/${parts[1]}`; const repo = byName.get(full.toLowerCase());
+    return repo ? { target: full, repo } : { target: full, missing: 'not among the organisations\' repositories: renamed, deleted or private' };
+  }
+  if (host.endsWith('.github.io') && ourOrgs.has(host.split('.')[0]) && parts[0]) { const repo = byName.get(`${host.split('.')[0]}/${parts[0]}`.toLowerCase()); return repo ? { target: host + '/' + parts[0], repo } : null; }
+  const repo = byHost.get(host); return repo ? { target: host, repo } : null;
+}
+for (const r of red) {
+  const w = rows.find((x) => x.full === r.full)?.workflows?.find((y) => y.name === r.workflow);
+  const dead = w?.dead_links || []; if (!dead.length) continue;
+  const groups = new Map();
+  for (const u of dead) {
+    const t = targetOf(u); if (!t) continue;
+    if (!state.dead_seen[u]) state.dead_seen[u] = iso(now);
+    if (!groups.has(t.target)) groups.set(t.target, { target: t.target, target_repo: t.repo?.full || null, missing: t.missing || null, links: 0, examples: [], first_seen_dead: state.dead_seen[u] });
+    const g = groups.get(t.target); g.links++; if (g.examples.length < 3) g.examples.push(u);
+    if (state.dead_seen[u] < g.first_seen_dead) g.first_seen_dead = state.dead_seen[u];
+  }
+  if (!groups.size) continue;
+  r.kind = 'broken by another repository';
+  r.dead_links = dead.length;
+  r.broken_by = [...groups.values()].map((g) => {
+    const t = g.target_repo && rows.find((x) => x.full === g.target_repo);
+    if (t) { g.target_pushed_at = t.pushed_at; g.likely_cause = `https://github.com/${t.full}/commits/${t.default_branch}?until=${encodeURIComponent(r.failing_since)}`; }
+    return g;
+  }).sort((a, b) => b.links - a.links);
+}
+for (const [u, t] of Object.entries(state.dead_seen)) if (hoursSince(t) > 24 * 30) delete state.dead_seen[u];
 red.sort((a, b) => (b.self - a.self) || new Date(a.failing_since) - new Date(b.failing_since));
 
 const orgs = {};
@@ -305,6 +350,7 @@ const live = rows.filter((x) => !x.archived);
 history.push({ at: iso(now), repositories: rows.length, failing: red.length, failing_repos: Object.values(orgs).reduce((s, o) => s + o.failing, 0), failed_runs_24h: Object.values(orgs).reduce((s, o) => s + o.failed_runs_24h, 0), address_down: live.filter((x) => x.https && !x.https.ok).length, by_org: Object.fromEntries(Object.entries(orgs).map(([k, v]) => [k, v.failing])) });
 history = history.filter((h) => hoursSince(h.at) < 24 * 60);
 
+for (const x of rows) for (const w of x.workflows || []) if (w.dead_links) { w.dead_links_count = w.dead_links.length; delete w.dead_links; }
 const status = {
   about: 'The Estate: every repository in the team\'s GitHub organisations, its workflows, deploys and address. Collected hourly by AgileCell__Observability__Estate with its own read-only token. Public facts only.',
   generated_at: iso(now), run: RUN_URL || null, self: SELF, orgs_read: config.orgs,

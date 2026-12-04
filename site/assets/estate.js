@@ -47,7 +47,14 @@
     var box = $('est-red'); var red = d.red || [];
     if (!red.length) { box.appendChild(el('p', { cls: 'ok', text: 'Nothing failing in the repositories read.' })); return; }
     box.appendChild(table(red.length + ' failing workflows, oldest first', ['Failing since', 'Repository', 'Workflow', 'Runs failed', 'Failing step and first error', 'Keeper'], red.map(function (r) {
-      return [since(r), link(r.full, 'https://github.com/' + r.full), link(r.workflow, r.url), String(r.failing_runs || ''), td([r.step, r.error].filter(Boolean).join(': ') || '(no step or annotation)', 'err'), r.keeper || el('span', { cls: 'warn', text: 'none' })];
+      var cause = td([r.step, r.error].filter(Boolean).join(': ') || '(no step or annotation)', 'err');
+      if (r.broken_by) {
+        cause.insertBefore(el('strong', { cls: 'bad', text: 'Broken by another repository. ' }), cause.firstChild);
+        r.broken_by.forEach(function (g) {
+          cause.appendChild(el('div', null, [g.links + ' dead link' + (g.links > 1 ? 's' : '') + ' to ' + g.target + (g.target_repo && g.target_repo !== g.target ? ' (' + g.target_repo + ')' : '') + (g.missing ? ': ' + g.missing : '') + '. ', g.likely_cause ? link('Its changes before the failure', g.likely_cause) : null]));
+        });
+      }
+      return [since(r), link(r.full, 'https://github.com/' + r.full), link(r.workflow, r.url), String(r.failing_runs || ''), cause, r.keeper || el('span', { cls: 'warn', text: 'none' })];
     })));
   }
   function drawBlind(d) {
